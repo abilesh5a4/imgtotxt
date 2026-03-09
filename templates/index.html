@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TYPEWRITER OCR – Image to Text</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>TYPEWRITER OCR</h1>
+            <p class="subtitle">Image → Plain Text (1960s Style)</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="upload-form">
+            <div class="file-input-wrapper">
+                <input type="file" name="file" id="file" accept="image/*" required>
+                <label for="file" class="file-label">Choose image…</label>
+            </div>
+            <button type="submit" class="btn">TYPE IT OUT</button>
+        </form>
+
+        {% if error %}
+        <div class="error-box">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if image_url %}
+        <div class="result-section">
+            <h2>Uploaded Image</h2>
+            <img src="{{ image_url }}" alt="Uploaded" class="uploaded-img">
+        </div>
+        {% endif %}
+
+        {% if extracted_text or error %}
+        <div class="result-section">
+            <h2>Extracted Text</h2>
+            <div class="text-output">
+                <pre id="typed-text">{{ extracted_text }}</pre>
+                <span class="typewriter-cursor">|</span>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            <p>Powered by Tesseract • 2026 • Keep it simple</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
